@@ -5,32 +5,38 @@
   composer = "T. Vassos"
 }
 
+global = { \time 4/4 \key c \major }
+
 right = <<
-  \new Voice "one" { \voiceOne 
+  \new Voice { \voiceOne 
+    \relative c' { c }
+  }
+  \new Voice { \voiceTwo
     \relative c' {}
   }
-  \new Voice "two" { \voiceTwo
-    \relative c' {}
-  }
-  \new Voice "three" { \voiceThree
+  \new Voice { \voiceThree
     \relative c' {}
   }
 >>
 
 left = <<
-  \new Voice "four" { \voiceOne 
+  \new Voice { \voiceOne 
+    \relative c' { c }
+  }
+  \new Voice { \voiceTwo
     \relative c' {}
-  \new Voice "five" { \voiceTwo
+  }
+  \new Voice { \voiceThree
     \relative c' {}
-  \new Voice "six" { \voiceThree
-    \relative c' {}
+  }
 >>
 
 \score {
   \new PianoStaff <<
-    \new Staff { \right }
-    \new Staff { \left }
+    \new Staff { \clef treble \right }
+    \new Staff { \clef bass \left }
   >>
+  
 
   \layout {}
   \midi {}
